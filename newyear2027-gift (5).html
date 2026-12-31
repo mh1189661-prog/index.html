@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100b12">
+<title>For Samia — A Little New Year Magic</title>
+<style>
+:root{--gold:#efd58d;--rose:#f4a9b9;--lilac:#c9b2ee;--cream:#fff4e8;--muted:#c2b3a7;--bg:#100b12}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 20%,#43213b 0,#211326 43%,#100b12 85%);color:var(--cream);font-family:Georgia,"Noto Serif Bengali",serif}
+button{font:inherit;cursor:pointer}#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+.app{height:100dvh;min-height:100%;position:relative;overflow:hidden}
+.top{position:absolute;z-index:4;top:max(14px,env(safe-area-inset-top));left:18px;right:18px;display:flex;align-items:center;justify-content:space-between}
+.brand{font:700 10px Arial,sans-serif;letter-spacing:.2em;color:var(--gold)}
+.sound{background:#211421;border:1px solid #956b8c;color:var(--gold);border-radius:30px;padding:8px 12px;font:11px Arial}
+.progress{position:absolute;z-index:4;top:54px;left:50%;transform:translateX(-50%);display:flex;gap:7px}
+.dot{width:6px;height:6px;border-radius:9px;background:#72516b;transition:.3s}.dot.active{width:22px;background:var(--rose)}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:82px 20px 28px;opacity:0}
+.screen.active{display:flex;animation:screenIn .65s ease forwards}
+@keyframes screenIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);margin-bottom:10px}
+h1{font-size:clamp(36px,10vw,58px);line-height:1.03;color:var(--gold);font-weight:normal;margin:5px 0 12px;text-shadow:0 0 28px #e8a8c733}
+h2{font-size:clamp(26px,7vw,38px);font-weight:normal;color:var(--gold);margin:8px 0 12px}
+p{font-size:14px;line-height:1.85;color:#e1d0d5;max-width:430px;margin:5px auto}
+.year{font:700 clamp(46px,13vw,72px) Arial,sans-serif;letter-spacing:.12em;color:transparent;-webkit-text-stroke:1px var(--gold);margin:4px 0 10px}
+.countdown{display:flex;gap:7px;margin:13px 0 4px}.unit{min-width:56px;border:1px solid #9b6a8a88;background:#1b1020b8;border-radius:10px;padding:8px 5px}.unit b{display:block;font:700 20px Arial;color:var(--gold)}.unit span{font:8px Arial;letter-spacing:.1em;color:var(--muted)}
+.gift-wrap{height:275px;width:100%;display:grid;place-items:center;position:relative;margin:0}
+.aura{position:absolute;width:270px;height:270px;border-radius:50%;background:#e6a4c322;filter:blur(30px);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.65}}
+.gift{position:relative;width:min(76vw,290px);height:min(66vw,245px);max-height:245px;filter:drop-shadow(0 28px 20px #000b);transition:transform .8s}
+.base{position:absolute;bottom:0;left:5%;width:90%;height:68%;border:1px solid #f6df9b;background:linear-gradient(110deg,#74415e,#e2b66d 42%,#96526e);box-shadow:inset 0 0 26px #ffe9a066}
+.base:before{content:"";position:absolute;left:42%;width:16%;height:100%;background:linear-gradient(90deg,#fff0b4,#a45a7a,#fff0b4)}
+.lid{position:absolute;z-index:2;left:0;top:23%;width:100%;height:24%;border:1px solid #ffebad;background:linear-gradient(#f6dc91,#a66e1c);transform-origin:12% 90%;transition:transform 2.5s cubic-bezier(.2,.75,.2,1)}
+.lid:after{content:"";position:absolute;left:42%;width:16%;height:100%;background:linear-gradient(90deg,#fff3bf,#9d691e,#fff3bf)}
+.bow{position:absolute;z-index:3;top:7%;left:39%;width:22%;height:25%;transition:transform 2.4s}
+.bow:before,.bow:after{content:"";position:absolute;width:55%;height:65%;border:9px solid #f4db8c;border-radius:70% 70% 12% 70%;transform:rotate(28deg)}
+.bow:after{left:42%;transform:scaleX(-1) rotate(28deg)}
+.gift.open .lid{transform:translate(-10%,-145%) rotate(-30deg)}.gift.open .bow{transform:translate(-22%,-135%) rotate(-28deg)}
+.cta{border:1px solid #ffe5a0;background:linear-gradient(135deg,#f7df98,#b17b27);color:#241522;border-radius:999px;padding:13px 24px;font-weight:bold;box-shadow:0 8px 28px #d7a33b25;min-width:190px}
+.cta:disabled{opacity:.45;cursor:not-allowed}.secondary{background:transparent;border:1px solid #a77d9a;color:var(--gold);border-radius:999px;padding:12px 18px}
+.hint{font:10px Arial;color:#b49aab;margin-top:11px}
+.panel{width:min(100%,440px);border:1px solid #a77c9b;border-radius:20px;background:linear-gradient(145deg,#2a1729ed,#140e18f2);padding:23px 19px;box-shadow:0 20px 60px #0008}
+.icon{font-size:46px;margin-bottom:5px}.goldline{height:1px;width:75px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:15px auto}
+.letter{font-size:14px;line-height:1.95;color:#f0e0e2;text-align:left}.letter strong{color:var(--gold)}
+.nav{display:flex;gap:10px;justify-content:center;margin-top:19px;flex-wrap:wrap}
+.final-year{font:700 clamp(70px,20vw,110px) Arial;color:transparent;-webkit-text-stroke:1px var(--gold);letter-spacing:.07em;margin:8px 0}
+.flowers{display:flex;justify-content:center;gap:18px;margin:14px 0 17px}
+.flower-choice{width:94px;height:116px;border:1px solid #976c8d;border-radius:17px;background:linear-gradient(155deg,#321d35,#1a1120);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:.25s;box-shadow:0 9px 22px #0003}
+.flower-choice:active{transform:scale(.94)}.flower-choice.selected{border:2px solid var(--gold);background:linear-gradient(155deg,#51304a,#2a192d);transform:translateY(-5px);box-shadow:0 0 24px #e6b8d044}
+.flower-choice svg{width:53px;height:58px;overflow:visible}.flower-choice span{font-size:11px;color:#f4d9e4}
+.task-result{min-height:44px;color:var(--gold);font-size:13px;line-height:1.7;margin:2px auto 0;max-width:330px}
+.task-options{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}.task-option{border:1px solid #80612c;border-radius:12px;background:linear-gradient(120deg,#211707,#110d08);color:var(--cream);padding:10px 12px;text-align:left;font-size:13px;min-height:40px;transition:.2s}.task-option.selected{border:2px solid var(--gold);background:#39290f;color:#ffe8a7;transform:translateY(-2px)}.task-result{min-height:38px;color:var(--gold);font-size:12px;line-height:1.6;margin:4px auto 0;max-width:330px}.flower-deco{position:absolute;opacity:.18;pointer-events:none;font-size:34px;filter:drop-shadow(0 0 12px #f0b6d6);animation:float 7s ease-in-out infinite}
+.deco1{left:7%;top:18%}.deco2{right:7%;top:24%;animation-delay:-2s}.deco3{left:11%;bottom:15%;animation-delay:-4s}.deco4{right:10%;bottom:14%;animation-delay:-1s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-15px) rotate(10deg)}}
+@media(max-height:700px){.screen{padding-top:70px;padding-bottom:17px}.gift-wrap{height:220px}.gift{width:min(66vw,240px);height:205px}.year{margin:0}.countdown{margin:7px 0}.panel{padding:16px}.icon{font-size:36px}.flowers{margin:7px 0 10px}.flower-choice{width:84px;height:105px}.nav{margin-top:12px}}
+@media(max-width:360px){.flowers{gap:9px}.flower-choice{width:86px}.panel{padding:17px 14px}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="app">
+<div class="flower-deco deco1">✿</div><div class="flower-deco deco2">❀</div><div class="flower-deco deco3">✽</div><div class="flower-deco deco4">❋</div>
+<header class="top"><div class="brand">✦ A LITTLE MAGIC FOR SAMIA ✦</div><button class="sound" id="sound">♫ MUSIC OFF</button></header>
+<div class="progress" id="progress"><i class="dot active"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+
+<section class="screen active" id="s0">
+<div class="kicker">A little surprise for Samia</div><h1>Happy New<br>Year</h1><div class="year">2027</div>
+<p>সামিয়া, তোমার জন্য রাখা আছে একটি ছোট্ট সারপ্রাইজ।<br>Ready to unwrap something special?</p>
+<div class="countdown" id="countdown"><div class="unit"><b id="d">00</b><span>DAYS</span></div><div class="unit"><b id="h">00</b><span>HOURS</span></div><div class="unit"><b id="m">00</b><span>MINUTES</span></div><div class="unit"><b id="s">00</b><span>SECONDS</span></div></div>
+<div class="gift-wrap"><div class="aura"></div><div class="gift" id="gift"><div class="base"></div><div class="lid"></div><div class="bow"></div></div></div>
+<button class="cta" id="open">🎁 Tap to Open</button><div class="hint">একটু সময় নিয়ে গিফটটি খোলো · Take your time</div>
+</section>
+
+<section class="screen" id="s1">
+<div class="kicker">Surprise no. 01</div><div class="panel"><div class="icon">🌸</div><h2>For You, Samia</h2><div class="goldline"></div><p>কিছু উপহার হাতে ধরা যায়, আর কিছু উপহার অনুভব করা যায়। এই ছোট্ট আয়োজনটা তোমার জন্য—নতুন বছরের শুরুটা হোক সুন্দর এক অনুভূতিতে।</p><p style="color:var(--gold);margin-top:13px">A little box full of good wishes, made just for you.</p></div>
+<div class="nav"><button class="cta next">Reveal Next Gift →</button></div>
+</section>
+
+<section class="screen" id="s2">
+<div class="kicker">Surprise no. 02</div><div class="panel"><div class="icon">🌟</div><h2>A Wish for 2027</h2><div class="goldline"></div><p>তোমার প্রতিটি সকাল শুরু হোক নতুন আশা নিয়ে। নিজের স্বপ্নগুলোর দিকে এগিয়ে যাও আত্মবিশ্বাসের সঙ্গে। কঠিন দিনগুলোও একদিন সুন্দর গল্প হয়ে উঠুক।</p><p style="color:var(--gold);margin-top:13px">May your year be filled with courage, joy and beautiful memories.</p></div>
+<div class="nav"><button class="secondary back">← Back</button><button class="cta next">Your Little Task →</button></div>
+</section>
+
+<section class="screen" id="s3">
+<div class="kicker">Samia’s little challenge · 6 tiny tasks</div>
+<div class="panel">
+<div class="icon" id="taskIcon">🌷✨</div>
+<div style="font:10px Arial;letter-spacing:.15em;color:var(--gold)" id="taskCount">TASK 1 OF 6</div>
+<h2 id="taskTitle">Pick a Flower</h2>
+<p id="taskPrompt">তোমার ২০২৭ সালের জন্য একটি ফুল বেছে নাও।</p>
+<div class="goldline"></div>
+<div class="task-options" id="taskOptions">
+<button class="task-option" data-choice="rose">🌹 Rose</button>
+<button class="task-option" data-choice="sunflower">🌻 Sunflower</button>
+<button class="task-option" data-choice="tulip">🌷 Tulip</button>
+</div>
+<div class="task-result" id="taskResult">একটি অপশন বেছে নাও—দেখি তোমার জন্য কী বার্তা অপেক্ষা করছে!</div>
+</div>
+<div class="nav"><button class="secondary back">← Back</button><button class="cta" id="taskNext" disabled>Next Little Task →</button></div>
+</section>
+
+
+<section class="screen" id="s4">
+<div class="kicker">A few questions · just for me</div>
+<div class="panel">
+<div class="icon">💭</div>
+<div style="font:10px Arial;letter-spacing:.15em;color:var(--gold)" id="aboutCount">QUESTION 1 OF 5</div>
+<h2 id="aboutTitle">আমাকে তুমি কীভাবে অনুভব করো?</h2>
+<p id="aboutPrompt">যেটা তোমার মনের সঙ্গে মেলে, সেটি বেছে নাও।</p>
+<div class="goldline"></div>
+<div class="task-options" id="aboutOptions"></div>
+<div class="task-result" id="aboutResult">প্রতিটি প্রশ্নে একটি করে উত্তর বেছে নাও।</div>
+</div>
+<div class="nav">
+<button class="secondary" id="aboutBack" disabled>← Back</button>
+<button class="cta" id="aboutNext" disabled>Next →</button>
+</div>
+</section>
+
+<section class="screen" id="s5">
+<div class="kicker">Surprise no. 04 · A hidden letter</div><div class="panel"><div class="icon">💌</div><h2>A Letter for Samia</h2><div class="goldline"></div><div class="letter"><strong>Dear Samia,</strong><br><br>২০২৬ সালের সব অভিজ্ঞতা পেছনে ফেলে নতুন বছর তোমার জীবনে নিয়ে আসুক নতুন সম্ভাবনা। তোমার ছোট-বড় প্রতিটি চেষ্টা সফল হোক। নিজের ওপর বিশ্বাস রেখো, কারণ তোমার সামনে এখনো অনেক সুন্দর সময় অপেক্ষা করছে।<br><br>May 2027 bring you happiness, good health, confidence and countless reasons to smile. Keep dreaming and keep shining.<br><br><strong>With warm wishes,<br>Your Friend ✨</strong></div></div>
+<div class="nav"><button class="secondary back">← Back</button><button class="cta next">One Last Surprise →</button></div>
+</section>
+
+<section class="screen" id="s6">
+<div class="kicker">The final surprise</div><div class="icon" style="font-size:58px">🌸🎆🌸</div><h2>Welcome, Samia!</h2><div class="final-year">2027</div><p>নতুন বছর তোমার জীবনে বয়ে আনুক অফুরন্ত আনন্দ, শান্তি আর সাফল্য। প্রতিটি মুহূর্ত হয়ে উঠুক স্মরণীয়।</p><p style="color:var(--gold)">New year. New hopes. New memories.</p>
+<div class="nav"><button class="secondary back">← Read Again</button><button class="cta" id="fire">🎇 Celebrate!</button></div>
+</section>
+</div>
+<script>
+const screens=[...document.querySelectorAll('.screen')],dots=[...document.querySelectorAll('.dot')];let page=0;
+function show(n){page=Math.max(0,Math.min(6,n));screens.forEach((x,i)=>x.classList.toggle('active',i===page));dots.forEach((x,i)=>x.classList.toggle('active',i===page));if(page===6)burst()}
+document.querySelectorAll('.next').forEach(b=>b.onclick=()=>show(page+1));document.querySelectorAll('.back').forEach(b=>b.onclick=()=>show(page-1));
+document.getElementById('open').onclick=()=>{let b=document.getElementById('open');b.disabled=true;b.textContent='✨ Opening your surprise...';document.getElementById('gift').classList.add('open');burst();setTimeout(()=>show(1),3200)};
+const tasks=[
+ {icon:"🌷",title:"Pick a Flower",prompt:"তোমার ২০২৭ সালের জন্য একটি ফুল বেছে নাও।",choices:[["🌹 Rose","rose"],["🌻 Sunflower","sun"],["🌷 Tulip","tulip"]],reply:["গোলাপের মতো তোমার বছর ভরে উঠুক আনন্দ আর সুন্দর মুহূর্তে।","সূর্যমুখীর মতো সবসময় আলো খুঁজে পাও—তোমার বছর হোক উজ্জ্বল।","টিউলিপের মতো নতুন শুরু হোক কোমল, সুন্দর আর সম্ভাবনায় ভরা।"]},
+ {icon:"🌈",title:"Choose Your 2027 Mood",prompt:"নতুন বছরে কোন অনুভূতিটা সবচেয়ে বেশি সঙ্গে রাখতে চাও?",choices:[["☀️ Happiness","happy"],["🦋 Confidence","confidence"],["🌿 Peace","peace"]],reply:["তোমার দিনগুলো ভরে উঠুক হাসি আর আনন্দে!","নিজের ওপর বিশ্বাস রেখো—তুমি অনেক কিছুই করতে পারবে!","মনটা থাকুক শান্ত, আর প্রতিটি দিন হোক সুন্দর।"]},
+ {icon:"⭐",title:"Pick a Lucky Star",prompt:"তোমার জন্য কোন তারাটা আজ জ্বলছে?",choices:[["✨ Golden Star","gold"],["💫 Shooting Star","shoot"],["🌟 Shining Star","shine"]],reply:["তোমার পথে আসুক সোনালি সব সুযোগ!","তোমার একটি সুন্দর ইচ্ছা পূরণ হোক!","তোমার আলোয় চারপাশও উজ্জ্বল হয়ে উঠুক!"]},
+ {icon:"🧩",title:"A Tiny Riddle",prompt:"কোন জিনিস ভাগ করলে কমে না, বরং বেড়ে যায়?",choices:[["🎁 A gift","gift"],["😊 A smile","smile"],["📦 A box","box"]],correct:"smile",reply:["একদম ঠিক! একটি হাসি ছড়িয়ে দিলে আনন্দও বেড়ে যায়।","আরেকবার ভাবো—যেটা ভাগ করলে অন্যের মুখেও হাসি ফোটে!","চমৎকার চেষ্টা! উত্তরটি হলো একটি হাসি—এটি ভাগ করলে আরও ছড়িয়ে পড়ে।"]},
+ {icon:"🪄",title:"Choose a Superpower",prompt:"২০২৭ সালে কোন জাদুকরী শক্তিটা চাইবে?",choices:[["📚 Learn anything","learn"],["🚀 Reach my goals","goals"],["💖 Spread kindness","kind"],],reply:["শেখার আগ্রহ তোমাকে প্রতিদিন আরও সমৃদ্ধ করুক!","তোমার স্বপ্নের পথে প্রতিটি পদক্ষেপ সফল হোক!","তোমার ভালো ব্যবহার অনেকের দিন সুন্দর করে তুলুক!"]},
+ {icon:"💌",title:"Make a Little Wish",prompt:"শেষে তোমার নতুন বছরের জন্য একটি শব্দ বেছে নাও।",choices:[["🌸 Joy","joy"],["🌟 Success","success"],["🕊️ Peace","peace"]],reply:["২০২৭ তোমার জন্য আনন্দে ভরে উঠুক!","তোমার পরিশ্রম সুন্দর সাফল্য বয়ে আনুক!","তোমার জীবনে শান্তি আর স্বস্তি থাকুক!"]}
+];
+let taskIndex=0,taskDone=false;
+function renderTask(){const t=tasks[taskIndex];document.getElementById('taskIcon').textContent=t.icon;document.getElementById('taskCount').textContent=`TASK ${taskIndex+1} OF ${tasks.length}`;document.getElementById('taskTitle').textContent=t.title;document.getElementById('taskPrompt').textContent=t.prompt;document.getElementById('taskResult').textContent='একটি অপশন বেছে নাও—দেখি তোমার জন্য কী বার্তা অপেক্ষা করছে!';const box=document.getElementById('taskOptions');box.replaceChildren();t.choices.forEach(([label,value],i)=>{const b=document.createElement('button');b.className='task-option';b.textContent=label;b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const correct=t.correct&&value===t.correct;document.getElementById('taskResult').textContent=correct?t.reply[0]:t.correct?t.reply[1]:t.reply[i];document.getElementById('taskNext').disabled=false;document.getElementById('taskNext').textContent=taskIndex===tasks.length-1?'Finish Tasks →':'Next Little Task →';burst()};box.appendChild(b)});document.getElementById('taskNext').disabled=true;document.getElementById('taskNext').textContent=taskIndex===tasks.length-1?'Finish Tasks →':'Next Little Task →'}
+document.getElementById('taskNext').onclick=()=>{if(taskIndex<tasks.length-1){taskIndex++;renderTask()}else{show(4)}};renderTask();
+
+// PERSONAL ANSWERS: paste your deployed Google Apps Script Web App URL here.
+const ANSWER_ENDPOINT = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const aboutQuestions = [
+ {title:"আমাকে তুমি কীভাবে অনুভব করো?",prompt:"যেটা তোমার মনের সঙ্গে মেলে, সেটি বেছে নাও।",choices:["ভালো একজন বন্ধু","বিশেষ একজন মানুষ","বিশ্বাস করার মতো কেউ","আমার সঙ্গে কথা বললে স্বস্তি লাগে","এখনো ঠিক বুঝে উঠতে পারিনি"]},
+ {title:"আমার সঙ্গে তুমি কেমন সম্পর্ক রাখতে চাও?",prompt:"তোমার ইচ্ছেটা কোনটির সঙ্গে মেলে?",choices:["আগের মতোই সুন্দর বন্ধুত্ব","আরও কাছের বন্ধু হতে চাই","একে অপরের জীবনের বিশেষ মানুষ হতে চাই","সময় নিয়ে সম্পর্কটাকে বুঝতে চাই"]},
+ {title:"আমার কোন বিষয়টা তোমার সবচেয়ে ভালো লাগে?",prompt:"একটি বেছে নাও—সত্যি করে।",choices:["আমার যত্ন নেওয়া","আমার কথা বলার ধরন","আমার ব্যক্তিত্ব","আমার সরলতা","সবকিছুই একটু একটু করে"]},
+ {title:"আমি মন খারাপ করে থাকলে তুমি কী করবে?",prompt:"তোমার স্বাভাবিক প্রতিক্রিয়াটা কোনটি?",choices:["কথা বলে মন ভালো করার চেষ্টা করব","পাশে থাকার চেষ্টা করব","আমাকে একটু সময় দেব","আমার কথা বুঝতে চেষ্টা করব"]},
+ {title:"২০২৭ সালে আমাকে নিয়ে তোমার ছোট্ট ইচ্ছা কী?",prompt:"শেষ প্রশ্ন—তোমার পছন্দের উত্তরটি বেছে নাও।",choices:["আরও সুন্দর স্মৃতি তৈরি করা","কখনো যোগাযোগ হারিয়ে না ফেলা","একে অপরকে আরও ভালোভাবে বোঝা","সম্পর্কটা আরও সুন্দর করা","এখনো কোনো পরিকল্পনা নেই"]}
+];
+let aboutIndex=0; const aboutAnswers=Array(aboutQuestions.length).fill("");
+function renderAbout(){
+ const q=aboutQuestions[aboutIndex];
+ document.getElementById('aboutCount').textContent=`QUESTION ${aboutIndex+1} OF ${aboutQuestions.length}`;
+ document.getElementById('aboutTitle').textContent=q.title;
+ document.getElementById('aboutPrompt').textContent=q.prompt;
+ const box=document.getElementById('aboutOptions');box.replaceChildren();
+ q.choices.forEach((choice,i)=>{
+  const b=document.createElement('button');b.className='task-option';b.textContent=choice;
+  if(aboutAnswers[aboutIndex]===choice)b.classList.add('selected');
+  b.onclick=()=>{aboutAnswers[aboutIndex]=choice;renderAbout();document.getElementById('aboutResult').textContent='উত্তরটি বেছে নেওয়া হয়েছে ✨';};
+  box.appendChild(b);
+ });
+ document.getElementById('aboutBack').disabled=aboutIndex===0;
+ document.getElementById('aboutNext').textContent=aboutIndex===aboutQuestions.length-1?'Send My Answers 💌':'Next →';
+ document.getElementById('aboutNext').disabled=!aboutAnswers[aboutIndex];
+ document.getElementById('aboutResult').textContent=aboutAnswers[aboutIndex]?'উত্তরটি বেছে নেওয়া হয়েছে ✨':'একটি উত্তর বেছে নাও।';
+}
+document.getElementById('aboutBack').onclick=()=>{if(aboutIndex>0){aboutIndex--;renderAbout()}};
+document.getElementById('aboutNext').onclick=async()=>{
+ if(!aboutAnswers[aboutIndex])return;
+ if(aboutIndex<aboutQuestions.length-1){aboutIndex++;renderAbout();return;}
+ const btn=document.getElementById('aboutNext');
+ if(ANSWER_ENDPOINT.startsWith("PASTE_")){
+  document.getElementById('aboutResult').textContent='উত্তরগুলো বেছে নেওয়া হয়েছে। সংযোগ চালু হলে এগুলো পাঠানো যাবে।';
+  btn.textContent='Continue →';btn.onclick=()=>show(5);return;
+ }
+ btn.disabled=true;btn.textContent='Sending...';
+ try{
+  const body=new URLSearchParams({q1:aboutAnswers[0],q2:aboutAnswers[1],q3:aboutAnswers[2],q4:aboutAnswers[3],q5:aboutAnswers[4]});
+  await fetch(ANSWER_ENDPOINT,{method:'POST',mode:'no-cors',body});
+  document.getElementById('aboutResult').textContent='তোমার উত্তরগুলো পাঠানো হয়েছে। ধন্যবাদ! 💖';
+  btn.textContent='Continue →';btn.disabled=false;btn.onclick=()=>show(5);
+ }catch(e){
+  document.getElementById('aboutResult').textContent='পাঠানো যায়নি। একটু পরে আবার চেষ্টা করো।';
+  btn.textContent='Try Again';btn.disabled=false;
+ }
+};
+renderAbout();
+
+const target=new Date('2027-01-01T00:00:00+06:00').getTime();
+function tick(){let x=target-Date.now();if(x<=0){document.getElementById('countdown').innerHTML='<div class="unit" style="min-width:220px"><b>2027 IS HERE!</b><span>HAPPY NEW YEAR</span></div>';return}let a=[Math.floor(x/86400000),Math.floor(x/3600000)%24,Math.floor(x/60000)%60,Math.floor(x/1000)%60];['d','h','m','s'].forEach((id,i)=>document.getElementById(id).textContent=String(a[i]).padStart(2,'0'))}tick();setInterval(tick,1000);
+// Original synthesized soft ambient notes. Audio starts only after a visitor taps the music control.
+let ac=null,on=false,timer=null,k=0;const tones=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
+function note(){if(!on)return;let o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=tones[k++%tones.length];g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.022,ac.currentTime+.1);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.9);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+1)}
+document.getElementById('sound').onclick=async()=>{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')await ac.resume();on=!on;document.getElementById('sound').textContent=on?'♫ MUSIC ON':'♫ MUSIC OFF';if(on){note();timer=setInterval(note,950)}else clearInterval(timer)};
+// Canvas sparkles / flower-like fireworks
+const c=document.getElementById('fx'),cx=c.getContext('2d');let bits=[];function size(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}size();addEventListener('resize',size);
+function burst(){for(let z=0;z<3;z++){let x=innerWidth*(.18+Math.random()*.64),y=innerHeight*(.16+Math.random()*.42);for(let i=0;i<42;i++){let a=i*Math.PI*2/42,v=1+Math.random()*2.7;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:58,col:['#f5d986','#f3a9c7','#d8b8f1'][z]})}}}
+function draw(){cx.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(p=>p.life>0);for(let p of bits){p.x+=p.vx;p.y+=p.vy;p.vy+=.02;p.life--;cx.globalAlpha=p.life/58;cx.fillStyle=p.col;cx.beginPath();cx.arc(p.x,p.y,2,0,7);cx.fill()}cx.globalAlpha=1;requestAnimationFrame(draw)}draw();document.getElementById('fire').onclick=burst;
+</script>
+</body></html>
